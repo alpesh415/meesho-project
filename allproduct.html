@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+  <h4 class="mb-3">Cart Items: <span id="cartCount">0</span></h4>
+  <div class="row" id="productContainer"></div>
+</div>
+
+<script>
+
+// let rohitProducts = [
+//   { id:1, name:"iPhone 13", price:50000, image:"https://m.media-amazon.com/images/I/61l9ppRIiqL._SX679_.jpg" },
+//   { id:2, name:"iPhone 14", price:60000, image:"https://m.media-amazon.com/images/I/61cwywLZR-L._SX679_.jpg" },
+//   { id:3, name:"iPhone 15", price:70000, image:"https://m.media-amazon.com/images/I/71d7rfSl0wL._SX679_.jpg" }
+// ];
+
+let rohitProducts = [
+  { id:1, name:"iPhone 13", price:50000, image:"https://m.media-amazon.com/images/I/61l9ppRIiqL._SX679_.jpg" },
+  { id:2, name:"iPhone 14", price:60000, image:"https://m.media-amazon.com/images/I/61cwywLZR-L._SX679_.jpg" },
+  { id:3, name:"iPhone 15", price:70000, image:"https://m.media-amazon.com/images/I/71d7rfSl0wL._SX679_.jpg" },
+ 
+  { id:45, name:"Saree", price:999, image:"https://images.meesho.com/images/products/158523819/m9xmt_512.avif?width=360" },
+  { id:47, name:"Saree", price:999, image:"https://images.meesho.com/images/products/138847657/jea0o_512.avif?width=360" },
+  { id:48, name:"Saree", price:999, image:"https://images.meesho.com/images/products/546058349/vkqkf_512.avif?width=360" },
+
+  { id:53, name:"Nike Shoes", price:2999, image:"https://images.meesho.com/images/products/753418177/ishvn_512.avif?width=360" },
+   { id:55, name:"Nike Shoes", price:2999, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/shoe/g/6/t/-original-imahgch9phz2aanj.jpeg?q=70" },
+   { id:59, name:"Nike Shoes", price:2999, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/shoe/y/0/d/-original-imahgcs84tybwzkc.jpeg?q=70" },
+   
+  { id:6, name:"Adidas T-Shirt", price:1499, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/t-shirt/c/c/a/-original-imagrrzyp8rtjrft.jpeg?q=70" },
+  { id:61, name:"Adidas T-Shirt", price:1599, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/t-shirt/v/h/r/m-je6907-adidas-original-imahgy3fczhhzfby.jpeg?q=70" },
+  { id:63, name:"Adidas T-Shirt", price:1699, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/t-shirt/e/l/v/m-jm8665-adidas-original-imahdtbjvz8m5ktv.jpeg?q=70" },
+  { id:73, name:"Bluetooth Headphones", price:1999, image:"https://m.media-amazon.com/images/I/61CGHv6kmWL._SX679_.jpg" },
+   { id:75, name:"Bluetooth Headphones", price:1899, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-headphone/1/l/t/bluetooth-yes-vibration-alert-48-hours-playtime-enc-hd-sound-original-imahgb75qdjyhg7t.jpeg?q=70" },
+   
+  { id:8, name:"Smart Watch", price:2499, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/smartwatch/k/f/m/-original-imah76caugyhgvuz.jpeg?q=70" },
+  { id:181, name:"Smart Watch", price:3499, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/smartwatch/k/f/m/-original-imah76caugyhgvuz.jpeg?q=70" },
+
+  { id:990, name:"Backpack", price:1009, image:"https://m.media-amazon.com/images/I/81fPKd-2AYL._SX679_.jpg" },
+  { id:91, name:"Backpack", price:1199, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/backpack/i/7/n/6-05-terror-black-bag-12-1-302-backpack-flyscape-25-5-18-1-original-imahkpyfuxazhjhc.jpeg?q=70" },
+
+  { id:10, name:"Men Jeans", price:1399, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-jean/e/0/d/32-mxn-baggy-darkblue-105-meixn-original-imahdzy7fatzdxxh.jpeg?q=70" },
+  { id:210, name:"Men Jeans", price:1799, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/jean/1/y/c/30-003-baggy-jean-jaar-fashion-original-imahksg4xngfpnze.jpeg?q=70" },
+ 
+  { id:511, name:"Women Kurti", price:899, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/ethnic-set/q/5/q/5xl-mothda-pink-5xl-gosriki-original-imah28zjhdrm9hjc.jpeg?q=70" },
+ 
+  { id:121, name:"Women Kurti", price:699, image:"https://rukminim2.flixcart.com/image/612/612/xif0q/ethnic-set/m/s/o/s-skd11013-purple-hiva-trendz-original-imahfujzb5yq8z2g.jpeg?q=70" },
+  { id:12, name:"Laptop", price:55000, image:"https://m.media-amazon.com/images/I/71vFKBpKakL._SX679_.jpg" },
+ 
+];
+
+
+// cart update
+updateCartCount();
+
+let searchValue = localStorage.getItem("rohitSearchValue")?.toLowerCase() || "";
+
+let filtered = rohitProducts.filter(function(item){
+  return item.name.toLowerCase().includes(searchValue);
+});
+
+let container = document.getElementById("productContainer");
+
+if(filtered.length === 0){
+  container.innerHTML = "<h3 class='text-center'>No Product Found</h3>";
+}
+else{
+  filtered.forEach(function(item){
+    container.innerHTML += `
+      <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <div class="card shadow-sm">
+          <img src="${item.image}" class="card-img-top">
+          <div class="card-body text-center">
+            <h5>${item.name}</h5>
+            <p class="text-danger fw-bold">₹ ${item.price}</p>
+            <button class="btn btn-primary btn-sm"
+              onclick="addToCart(${item.id})">
+              Add To Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// Add To Cart Function
+function addToCart(id){
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let product = rohitProducts.find(function(item){
+    return item.id === id;
+  });
+
+  cart.push(product);
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  updateCartCount();
+
+  alert("Product Added To Cart ✅");
+}
+
+// Update Cart Count
+function updateCartCount(){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  document.getElementById("cartCount").innerText = cart.length;
+}
+
+</script>
+
+</body>
+</html>

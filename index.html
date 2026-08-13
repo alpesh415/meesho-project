@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meesho Navbar Clone</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet">
+
+    <style>
+body
+
+{
+    font-family: Arial, sans-serif;
+  box-sizing: border-box;
+    margin:0;
+    padding:0;
+  
+  
+}
+
+.rohit-logo{
+  font-size:35px;
+  font-weight:bold;
+  color:#8c1d5b;
+}
+
+.vishal-search-wrapper{ position:relative; }
+
+.vishal-search-wrapper i{
+  position:absolute;
+  top:12px;
+  left:15px;
+  color:gray;
+  cursor:pointer;
+}
+
+.vishal-search-wrapper input{
+  padding-left:40px;
+  height:45px;
+}
+
+.rohit-header-links{
+  display:flex;
+  justify-content:space-between;
+  text-align:center;
+}
+
+.rohit-header-links a{
+  text-decoration:none;
+  color:#333;
+  font-size:14px;
+}
+
+.vishal-card img{
+  height:220px;
+  object-fit:cover;
+}
+
+
+
+.category-bar{
+    border-bottom: 1px solid #e5e5e5;
+    padding: 14px 0;
+    background: #fff;
+}
+
+.category-bar .container{
+    display: flex;
+    justify-content: center;   
+    align-items: center;
+    gap: 40px;                 
+    flex-wrap: nowrap;         
+    overflow-x: auto;          
+    white-space: nowrap;
+}
+
+.category-bar a{
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.category-bar a:hover{
+    color: #8b1c62;
+}
+
+
+.category-bar .container::-webkit-scrollbar {
+    display: none;
+}
+
+
+    #main{
+  width:100%;
+  background:#f3ecff;
+  padding:30px 0;
+}
+
+
+.card{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:220px;      
+  height:130px;    
+  background:#ffffff;
+  border-radius:15px;
+  margin-right:20px;
+}
+
+
+.card img{
+  width:150px;     
+  height:80px;      
+  object-fit:contain;
+}
+
+ .card12-container{
+ margin-top: 30px;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;  
+    }
+
+    .card12-card{
+      width:250px;
+      background:#fff;
+      border-radius:10px;
+      padding:10px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card12-card img{
+      width:100%;           
+      height:250px;
+      object-fit:cover;
+      border-radius:8px;
+    }
+
+    .card12-title{
+      font-size:16px;
+      margin:10px 0;
+      color:#555;
+    }
+
+    .card12-price{
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .card12-old-price{
+      text-decoration:line-through;
+      color:gray;
+      font-size:16px;
+      margin-left:8px;
+    }
+
+    .card12-offer{
+      color:green;
+      font-size:14px;
+      margin-left:8px;
+    }
+
+    .card12-delivery{
+      margin-top:8px;
+      background:#eee;
+      display:inline-block;
+      padding:5px 10px;
+      border-radius:20px;
+      font-size:14px;
+    }
+
+    .card12-rating{
+      margin-top:10px;
+      background:green;
+      color:white;
+      padding:5px 10px;
+      border-radius:20px;
+      display:inline-block;
+      font-size:14px;
+    }
+
+    .card12-reviews{
+      font-size:14px;
+      color:#555;
+      margin-left:5px;
+    }
+
+   
+    @media(max-width:600px){
+      .card12-card{
+        width:100%;
+      }
+    }
+
+
+
+    
+footer{
+  background:#e6e6ee;
+  padding:50px 60px;
+  margin-top: 20px;
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+
+.box{
+  width:22%;
+  min-width:220px;
+}
+
+
+.title{
+  font-size:36px;
+  margin-bottom:15px;
+}
+
+.text{
+  color:#555;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+
+ul{
+  list-style:none;
+  padding:0;
+}
+
+ul li{
+  margin-bottom:12px;
+  color:#444;
+}
+
+
+.app img{
+  width:160px;
+  margin-right:15px;
+}
+
+
+.social img{
+  width:30px;
+  margin-right:12px;
+}
+
+</style>
+  </head>
+   <body>
+
+<div class="container-fluid rohit-top-header py-3 border-bottom">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-2">
+        <div class="rohit-logo">meesho</div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="vishal-search-wrapper">
+          <i class="bi bi-search" id="rohitSearchIcon"></i>
+          <input type="text" id="vishalSearchInput" class="form-control"
+            placeholder="Search iPhone, Saree...">
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="rohit-header-links">
+
+          <a href="#">Become a<br>Supplier</a>
+
+          <a href="#"><i class="bi bi-person"></i><br>Profile</a>
+
+          <a href="#">
+            <i class="bi bi-cart"></i><br>
+            Cart (<span id="vishalCartCount">0</span>)
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRODUCT SECTION ================= -->
+
+<div class="container mt-4">
+  <div class="row" id="rohitProductContainer"></div>
+</div>
+
+
+     
+  
+
+    <div class="container-fluid category-bar">
+      <div class="container">
+        <a href="#">Popular</a>
+        <a href="#">Kurti, Saree & Lehenga</a>
+        <a href="#">Women Western</a>
+        <a href="#">Lingerie</a>
+        <a href="#">Men</a>
+        <a href="#">Kids & Toys</a>
+        <a href="#">Home & Kitchen</a>
+        <a href="#">Beauty & Health</a>
+        <a href="#">Jewellery & Accessories</a>
+        <a href="#">Bag</a>
+      </div>
+    </div>
+    <div id="poster">
+
+    </div>
+
+    <div id="banner"></div>
+
+    <div id="jayesh"
+      style="display:flex; justify-content:space-around;"></div>
+    <div id="alpesh"></div>
+
+    <h4
+      style="margin-top: 30px;margin-left: 30px;font-weight: bolder;font-size:x-large;">Original
+      Brands</h4>
+    <div id="kohli"
+      style="display:flex; justify-content:space-around;width: 100%;height: auto;"></div>
+
+    <div id="main" style="margin-top:10px">
+      <marquee direction="left-right" scrollamount="15">
+
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1743159322237.webp">
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1743159393231.webp">
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1744636558884.webp">
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1743159363205.webp">
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1743159363205.webp">
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1743159415385.webp">
+        </div>
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1743159377598.webp">
+        </div>
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1744636599446.webp">
+
+        </div>
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1743159302944.webp">
+        </div>
+        <div class="card">
+          <img
+            src="https://images.meesho.com/images/marketing/1743159363205.webp">
+        </div>
+      </marquee>
+    </div>
+
+    <div id="board"></div>
+
+    <h4 style="margin-top: 30px;margin-left: 30px;font-weight: bold;">Products For You</h4>
+    <div class="card12-container" id="card12ProductContainer"></div>
+
+
+
+
+
+
+
+
+
+
+    <footer>
+  <div class="footer-container">
+
+ 
+    <div class="box">
+      <div class="title">Shop Non-Stop on Meesho</div>
+      <div class="text">
+        Trusted by crores of Indians<br>
+        Cash on Delivery
+      </div>
+
+      <div class="app">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg">
+      </div>
+    </div>
+
+
+    <div class="box">
+      <h3>Careers</h3>
+      <ul>
+        <li>Become a supplier</li>
+        <li>Hall of Fame</li>
+        <li>Sitemap</li>
+      </ul>
+    </div>
+
+
+    <div class="box">
+      <h3>Legal and Policies</h3>
+      <ul>
+        <li>Meesho Tech Blog</li>
+        <li>Notices and Returns</li>
+      </ul>
+    </div>
+
+  
+    <div class="box">
+      <h3>Reach out to us</h3>
+      <div class="social" id="social"></div>
+
+      <h3 style="margin-top:20px;">Contact Us</h3>
+      <div class="text">
+        Meesho Technologies Private Limited<br>
+        CIN: U62099KA2024PTC186568<br>
+        Bangalore, Karnataka, India, 560103<br>
+        E-mail: query@meesho.com<br>
+        © 2015-2026 Meesho.com
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+    <script>
+
+
+
+
+let rohitProducts = [
+  { id:1, name:"iPhone 13", price:50000, image:"https://m.media-amazon.com/images/I/61l9ppRIiqL._SX679_.jpg" },
+  { id:2, name:"iPhone 14", price:60000, image:"https://m.media-amazon.com/images/I/61cwywLZR-L._SX679_.jpg" },
+  { id:3, name:"iPhone 15", price:70000, image:"https://m.media-amazon.com/images/I/71d7rfSl0wL._SX679_.jpg" },
+  { id:4, name:"Saree", price:999, image:"https://images.meesho.com/images/products/123456789.webp" },
+
+  { id:5, name:"Nike Shoes", price:2999, image:"https://static.nike.com/a/images/t_default/air-force-1-07-shoes.jpg" },
+  { id:6, name:"Adidas T-Shirt", price:1499, image:"https://assets.adidas.com/images/w_600,f_auto,q_auto/adidas-tshirt.jpg" },
+  { id:7, name:"Bluetooth Headphones", price:1999, image:"https://m.media-amazon.com/images/I/61CGHv6kmWL._SX679_.jpg" },
+  { id:8, name:"Smart Watch", price:2499, image:"https://m.media-amazon.com/images/I/61IMRs+o0iL._SX679_.jpg" },
+  { id:9, name:"Backpack", price:1199, image:"https://m.media-amazon.com/images/I/81fPKd-2AYL._SX679_.jpg" },
+  { id:10, name:"Men Jeans", price:1799, image:"https://m.media-amazon.com/images/I/71QdYF7XzKL._SX679_.jpg" },
+  { id:11, name:"Women Kurti", price:899, image:"https://images.meesho.com/images/products/987654321.webp" },
+  { id:12, name:"Laptop", price:55000, image:"https://m.media-amazon.com/images/I/71vFKBpKakL._SX679_.jpg" }
+];
+
+
+localStorage.setItem("vishalMeeshoProducts", JSON.stringify(rohitProducts));
+
+updateVishalCartCount();
+
+
+
+function rohitSearchProduct(){
+
+  let value = document.getElementById("vishalSearchInput").value.toLowerCase();
+
+  let allProducts = JSON.parse(localStorage.getItem("vishalMeeshoProducts"));
+
+  let filtered = allProducts.filter(function(item){
+    return item.name.toLowerCase().includes(value);
+  });
+
+  vishalDisplayProducts(filtered);
+}
+function rohitSearchProduct(){
+
+  let value = document.getElementById("vishalSearchInput").value;
+
+
+  localStorage.setItem("rohitSearchValue", value);
+
+ 
+  window.location.href = "product.html";
+}
+
+
+
+function vishalDisplayProducts(data){
+
+  let container = document.getElementById("rohitProductContainer");
+  container.innerHTML = "";
+
+  if(data.length === 0){
+    container.innerHTML = "<h3 class='text-center'>No Product Found</h3>";
+    return;
+  }
+
+  data.forEach(function(item){
+
+    let col = document.createElement("div");
+    col.className = "col-lg-3 col-md-4 col-sm-6 mb-4";
+
+    col.innerHTML = `
+      <div class="card vishal-card shadow-sm">
+        <img src="${item.image}" class="card-img-top">
+        <div class="card-body text-center">
+          <h5>${item.name}</h5>
+          <p class="text-danger fw-bold">₹ ${item.price}</p>
+          <button class="btn btn-sm btn-primary"
+            onclick="rohitAddToCart(${item.id})">
+            Add To Cart
+          </button>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(col);
+  });
+}
+
+
+
+function rohitAddToCart(id){
+
+  let cart = JSON.parse(localStorage.getItem("vishalCart")) || [];
+
+  let allProducts = JSON.parse(localStorage.getItem("vishalMeeshoProducts"));
+
+  let product = allProducts.find(function(item){
+    return item.id === id;
+  });
+
+  cart.push(product);
+
+  localStorage.setItem("vishalCart", JSON.stringify(cart));
+
+  updateVishalCartCount();
+
+  alert("Product Added To Cart ✅");
+}
+
+
+
+function updateVishalCartCount(){
+  let cart = JSON.parse(localStorage.getItem("vishalCart")) || [];
+  document.getElementById("vishalCartCount").innerText = cart.length;
+}
+
+
+
+document.getElementById("rohitSearchIcon").addEventListener("click", rohitSearchProduct);
+
+document.getElementById("vishalSearchInput").addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    rohitSearchProduct();
+  }
+});
+
+
+
+
+
+function searchProduct(){
+
+  let value = document.getElementById("searchInput").value;
+
+  // SAME KEY jo shoes.html me use ho rahi hai
+  localStorage.setItem("shoesSearchValue", value);
+
+  // Shoes page open karo
+  window.location.href = "shoes.html";
+}
+
+
+        let img=document.createElement("img")
+        img.src="https://images.meesho.com/images/marketing/1771312857576.webp"
+        img.style.height="350px"
+        img.style.marginTop="6px"
+        document.querySelector("#poster").append(img)
+
+
+
+          var banner = document.getElementById("banner");
+
+
+  banner.style.width = "100%";
+  banner.style.height = "80px";
+  banner.style.marginTop ="10px"
+  banner.style.backgroundColor = "rgb(253,238,250)";
+  banner.style.display = "flex";
+  banner.style.justifyContent = "center";
+  banner.style.alignItems = "center";
+
+
+  var innerBox = document.createElement("div");
+  innerBox.style.width = "90%";
+  innerBox.style.height = "50px";
+  innerBox.style.border = "1px solid gray";
+  innerBox.style.borderRadius = "20px";
+  innerBox.style.display = "flex";
+  innerBox.style.justifyContent = "space-around";
+  innerBox.style.alignItems = "center";
+
+
+  innerBox.innerHTML =
+    "📦 7 Days Easy Return | 💵 Cash on Delivery | 🏷️ Lowest Prices";
+
+ 
+  banner.appendChild(innerBox);
+
+
+
+  let jayesh=[
+{image:"https://images.meesho.com/images/marketing/1744634654837.webp",name:"Ethnic Wear"},
+{image:"https://images.meesho.com/images/marketing/1744634835018.webp",name:"Home Decor"},
+{image:"https://images.meesho.com/images/marketing/1744634814643.webp",name:"Footwear"},
+{image:"https://images.meesho.com/images/marketing/1744634871107.webp",name:"Beauty"},
+{image:"https://images.meesho.com/images/marketing/1744634909968.webp",name:"Accerosies"},
+{image:"https://images.meesho.com/images/marketing/1744634780426.webp",name:"Menswear"},
+]
+
+jayesh.map((el)=>{
+var div=document.createElement("div")
+div.style.textAlign="center"
+
+var img=document.createElement("img")
+img.src=el.image
+img.style.width="100%"
+img.style.height="150px"
+img.style.marginTop="40px"
+
+var name=document.createElement("p")
+name.innerHTML=el.name
+name.style.marginTop="20px"
+
+div.append(img,name)
+document.querySelector("#jayesh").append(div)
+})
+
+    let img1=document.createElement("img")
+            img1.src="https://www.zingoy.com/blog/wp-content/uploads/2025/09/1757490578069.webp"
+            img1.style.height="350px"
+            img1.style.marginTop="6px"
+            document.querySelector("#alpesh").append(img1)
+
+
+
+
+
+              let kohli=[
+{image:"https://images.meesho.com/images/marketing/1744635542873.webp"},
+{image:"https://images.meesho.com/images/marketing/1744635521751.webp"},
+{image:"https://images.meesho.com/images/marketing/1744635497001.webp"},
+{image:"https://images.meesho.com/images/marketing/1744635432891.webp"},
+{image:"https://images.meesho.com/images/marketing/1744635497001.webp"},
+{image:"https://images.meesho.com/images/marketing/1744635464683.webp"},
+]
+
+kohli.map((el)=>{
+var div=document.createElement("div")
+div.style.textAlign="center"
+
+var img=document.createElement("img")
+img.src=el.image
+img.style.width="100%"
+img.style.height="250px"
+img.style.marginTop="20px"
+img.style.paddingLeft="20px"
+
+// var name=document.createElement("p")
+// name.innerHTML=el.name
+// name.style.marginTop="20px"
+
+div.append(img)
+document.querySelector("#kohli").append(div)
+})
+
+
+
+  let img2=document.createElement("img")
+        img2.src="https://images.meesho.com/images/marketing/1767796583251.webp"
+        img2.style.height="350px"
+        img2.style.marginTop="10px"
+        document.querySelector("#board").append(img2)
+
+
+
+
+
+          let products = [
+    {
+      image:"https://images.meesho.com/images/products/466907901/gnfhw_512.avif?width=360",
+      title:"VN Aroma Perfume Combo  ",
+      price:124,
+      oldPrice:128,
+      offer:"3% off",
+      rating:4.0,
+      reviews:27131
+    },
+    {
+      image:"https://images.meesho.com/images/products/572988724/kqli5_512.avif?width=360",
+      title:"Superior Attractive Lipstick",
+      price:152,
+      oldPrice:"",
+      offer:"",
+      rating:3.9,
+      reviews:4963
+    },
+    {
+      image:"https://images.meesho.com/images/products/553388772/5cwpm_512.avif?width=360",
+      title:"Premium 16-Piece Line Printed",
+      price:89,
+      oldPrice:100,
+      offer:"11% off",
+      rating:3.9,
+      reviews:22844
+    },
+    {
+      image:"https://images.meesho.com/images/products/257060329/ucuid_512.avif?width=360",
+      title:"Adivasi Herbal Growth Hair Oil ",
+      price:91,
+      oldPrice:"",
+      offer:"",
+      rating:4.0,
+      reviews:5513
+    },
+      {
+      image:"https://images.meesho.com/images/products/487826803/amjpp_512.avif?width=360",
+      title:"DOCTOR Women Women's....  ",
+      price:124,
+      oldPrice:128,
+      offer:"3% off",
+      rating:4.0,
+      reviews:27131
+    },
+    {
+      image:"https://images.meesho.com/images/products/642488868/m7183_512.avif?width=360",
+      title:"REALMI C31 BACK CASE ",
+      price:152,
+      oldPrice:"",
+      offer:"",
+      rating:3.9,
+      reviews:4963
+    },
+    {
+      image:"https://images.meesho.com/images/products/343274738/ocfjf_512.avif?width=360",
+      title:"High heel black",
+      price:189,
+      oldPrice:100,
+      offer:"11% off",
+      rating:3.9,
+      reviews:22844
+    },
+    {
+      image:"https://images.meesho.com/images/products/636983200/5n8ba_512.avif?width=360",
+      title:"Combo of 4in1 Red Edition lips",
+      price:91,
+      oldPrice:"",
+      offer:"",
+      rating:4.0,
+      reviews:5513
+    },
+      {
+      image:"https://images.meesho.com/images/products/508865127/d88yx_512.avif?width=360",
+      title:" Rcok Store Shock Proof Flip",
+      price:156,
+      oldPrice:128,
+      offer:"3% off",
+      rating:4.0,
+      reviews:27131
+    },
+    {
+      image:"https://images.meesho.com/images/products/358861313/ex3g2_512.avif?width=360",
+      title:"Brown Vivo Y50 Flip Cover  ",
+      price:152,
+      oldPrice:"",
+      offer:"",
+      rating:3.9,
+      reviews:4963
+    },
+    {
+      image:"https://images.meesho.com/images/products/567308720/y6atp_512.avif?width=360",
+      title:"stylish new watch ",
+      price:199,
+      oldPrice:100,
+      offer:"11% off",
+      rating:3.9,
+      reviews:22844
+    },
+    {
+      image:"https://images.meesho.com/images/products/543984371/wxody_512.avif?width=360",
+      title:"iQOO Z5 5G back cover",
+      price:"101",
+      oldPrice:"",
+      offer:"",
+      rating:4.0,
+      reviews:5513
+    },
+      {
+      image:"https://images.meesho.com/images/products/460812050/wbitn_512.avif?width=360",
+      title:" Fancy unique sporty pents",
+      price:324,
+      oldPrice:128,
+      offer:"3% off",
+      rating:4.0,
+      reviews:27131
+    },
+    {
+      image:"https://images.meesho.com/images/products/603994010/hpe4k_512.avif?width=360",
+      title:"Trending hand bag",
+      price:252,
+      oldPrice:"",
+      offer:"",
+      rating:3.9,
+      reviews:4963
+    },
+    {
+      image:"https://images.meesho.com/images/products/504148993/y5tas_512.avif?width=360",
+      title:"TP Troops Wireless ",
+      price:241,
+      oldPrice:100,
+      offer:"11% off",
+      rating:3.9,
+      reviews:22844
+    },
+    {
+      image:"https://images.meesho.com/images/products/527486316/0opts_512.avif?width=360",
+      title:"Wonderful Earrings & Studs ",
+      price:291,
+      oldPrice:"",
+      offer:"",
+      rating:4.0,
+      reviews:5513
+    },
+      {
+      image:"https://images.meesho.com/images/products/549476864/zdv4z_512.avif?width=360",
+      title:"Indigo Sky Set: Top & Bottom ",
+      price:140,
+      oldPrice:128,
+      offer:"3% off",
+      rating:4.0,
+      reviews:27131
+    },
+    {
+      image:"https://images.meesho.com/images/products/592046848/vyqqn_512.avif?width=360",
+      title:"Unique Pocket Sized Stitched ",
+      price:152,
+      oldPrice:"",
+      offer:"",
+      rating:3.9,
+      reviews:4963
+    },
+    {
+      image:"https://images.meesho.com/images/products/652211041/3mhcu_512.avif?width=360",
+      title:"ONBIZ Wireless Neckband with",
+      price:289,
+      oldPrice:100,
+      offer:"11% off",
+      rating:3.9,
+      reviews:22844
+    },
+    {
+      image:"https://images.meesho.com/images/products/530885280/ozuxz_512.avif?width=360",
+      title:"tshirt/ tshirts/ ",
+      price:291,
+      oldPrice:"",
+      offer:"",
+      rating:4.0,
+      reviews:5513
+    },
+      {
+      image:"https://images.meesho.com/images/products/372875754/z9zwb_512.avif?width=360",
+      title:"G NXT SLIPPERS FLIP  ",
+      price:225,
+      oldPrice:128,
+      offer:"3% off",
+      rating:4.0,
+      reviews:27131
+    },
+    {
+      image:"https://images.meesho.com/images/products/576309733/cnnks_512.avif?width=360",
+      title:"Trendy Handbag for Women ",
+      price:252,
+      oldPrice:"",
+      offer:"",
+      rating:3.9,
+      reviews:4963
+    },
+    {
+      image:"https://images.meesho.com/images/products/649798211/fvhyx_512.avif?width=360",
+      title:"Back Case Cover for Poco C75 ",
+      price:189,
+      oldPrice:100,
+      offer:"11% off",
+      rating:3.9,
+      reviews:22844
+    },
+    {
+      image:"https://images.meesho.com/images/products/503436261/ve2j6_512.avif?width=360",
+      title:"Defendify Back Cover for Oppo  ",
+      price:191,
+      oldPrice:"",
+      offer:"",
+      rating:4.0,
+      reviews:5513
+    },
+  ];
+
+  let container = document.getElementById("card12ProductContainer");
+
+  products.forEach(function(item){
+    let card = document.createElement("div");
+    card.className="card12-card";
+
+    card.innerHTML = `
+      <img src="${item.image}">
+      <div class="card12-title">${item.title}</div>
+      <div>
+        <span class="card12-price">₹${item.price}</span>
+        ${item.oldPrice ? `<span class="card12-old-price">₹${item.oldPrice}</span>` : ""}
+        ${item.offer ? `<span class="card12-offer">${item.offer}</span>` : ""}
+      </div>
+      <div class="card12-delivery">Free Delivery</div>
+      <div>
+        <span class="card12-rating">${item.rating} ★</span>
+        <span class="card12-reviews">${item.reviews} Reviews</span>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+
+
+
+  let icons = [
+ "https://cdn-icons-png.flaticon.com/512/733/733547.png",   
+ "https://cdn-icons-png.flaticon.com/512/2111/2111463.png",  
+ "https://cdn-icons-png.flaticon.com/512/1384/1384060.png",  
+ "https://cdn-icons-png.flaticon.com/512/1384/1384014.png", 
+ "https://cdn-icons-png.flaticon.com/512/733/733579.png"     
+];
+
+let socialDiv = document.getElementById("social");
+
+icons.forEach(function(icon){
+  let img = document.createElement("img");
+  img.src = icon;
+  socialDiv.appendChild(img);
+});
+
+    </script>
+
+  </body>
+</html>

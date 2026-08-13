@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+  <h4 class="mb-3">Cart Items: <span id="cartCount">0</span></h4>
+  <div class="row" id="productContainer"></div>
+</div>
+
+<script>
+
+// let rohitProducts = [
+//   { id:1, name:"iPhone 13", price:50000, image:"https://m.media-amazon.com/images/I/61l9ppRIiqL._SX679_.jpg" },
+//   { id:2, name:"iPhone 14", price:60000, image:"https://m.media-amazon.com/images/I/61cwywLZR-L._SX679_.jpg" },
+//   { id:3, name:"iPhone 15", price:70000, image:"https://m.media-amazon.com/images/I/71d7rfSl0wL._SX679_.jpg" }
+// ];
+
+let rohitProducts = [
+  { id:1, name:"iPhone 13", price:50000, image:"https://m.media-amazon.com/images/I/61l9ppRIiqL._SX679_.jpg" },
+  { id:2, name:"iPhone 14", price:60000, image:"https://m.media-amazon.com/images/I/61cwywLZR-L._SX679_.jpg" },
+  { id:3, name:"iPhone 15", price:70000, image:"https://m.media-amazon.com/images/I/71d7rfSl0wL._SX679_.jpg" },
+  { id:4, name:"Saree", price:999, image:"https://images.meesho.com/images/products/123456789.webp" },
+
+  { id:5, name:"Nike Shoes", price:2999, image:"https://static.nike.com/a/images/t_default/air-force-1-07-shoes.jpg" },
+  { id:6, name:"Adidas T-Shirt", price:1499, image:"https://assets.adidas.com/images/w_600,f_auto,q_auto/adidas-tshirt.jpg" },
+  { id:7, name:"Bluetooth Headphones", price:1999, image:"https://m.media-amazon.com/images/I/61CGHv6kmWL._SX679_.jpg" },
+  { id:8, name:"Smart Watch", price:2499, image:"https://m.media-amazon.com/images/I/61IMRs+o0iL._SX679_.jpg" },
+  { id:9, name:"Backpack", price:1199, image:"https://m.media-amazon.com/images/I/81fPKd-2AYL._SX679_.jpg" },
+  { id:10, name:"Men Jeans", price:1799, image:"https://m.media-amazon.com/images/I/71QdYF7XzKL._SX679_.jpg" },
+  { id:11, name:"Women Kurti", price:899, image:"https://images.meesho.com/images/products/987654321.webp" },
+  { id:12, name:"Laptop", price:55000, image:"https://m.media-amazon.com/images/I/71vFKBpKakL._SX679_.jpg" }
+];
+
+
+// cart update
+updateCartCount();
+
+let searchValue = localStorage.getItem("rohitSearchValue")?.toLowerCase() || "";
+
+let filtered = rohitProducts.filter(function(item){
+  return item.name.toLowerCase().includes(searchValue);
+});
+
+let container = document.getElementById("productContainer");
+
+if(filtered.length === 0){
+  container.innerHTML = "<h3 class='text-center'>No Product Found</h3>";
+}
+else{
+  filtered.forEach(function(item){
+    container.innerHTML += `
+      <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <div class="card shadow-sm">
+          <img src="${item.image}" class="card-img-top">
+          <div class="card-body text-center">
+            <h5>${item.name}</h5>
+            <p class="text-danger fw-bold">₹ ${item.price}</p>
+            <button class="btn btn-primary btn-sm"
+              onclick="addToCart(${item.id})">
+              Add To Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// Add To Cart Function
+function addToCart(id){
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let product = rohitProducts.find(function(item){
+    return item.id === id;
+  });
+
+  cart.push(product);
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  updateCartCount();
+
+  alert("Product Added To Cart ✅");
+}
+
+// Update Cart Count
+function updateCartCount(){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  document.getElementById("cartCount").innerText = cart.length;
+}
+
+</script>
+
+</body>
+</html>
